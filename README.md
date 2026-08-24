@@ -9,7 +9,7 @@ myfree.nyc turns “I vaguely know this exists” into “I know what to bring a
 
 Live at https://myfree.nyc — static export, no login required.
 
-## Architecture (excerpt from private `DESIGN.md` / `PRODUCT.md`)
+## Architecture (high-level excerpt)
 
 ```
 site/   — Next.js static export
@@ -20,7 +20,7 @@ scripts/ — build / stitch handling
 - **Hosting:** Cloudflare Pages static export (Pages project `your-nyc`)
 - **Build:** Next.js static export from private `myfree.nyc`
 
-See private `REDESIGN-SPEC.md` / `HANDOFF.md` for the product spec.
+The detailed product specification remains private.
 
 ## Tests & Maintenance
 
@@ -28,7 +28,7 @@ Static site — verify via `npm run build` in private checkout and check live UR
 
 ## Source boundaries
 
-Private `myfree.nyc` remains private (editorial pipeline, Stitch exports). This docs repo is MIT and points at the live product.
+Private `myfree.nyc` remains private (editorial pipeline, Stitch exports). This public repo is MIT and points at the live product.
 
 ## License
 
