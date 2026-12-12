@@ -1,40 +1,17 @@
-# myfree.nyc — case study (production source remains private)
+# myfree.nyc
 
-**Live product:** [myfree.nyc](https://myfree.nyc) (static Next.js on Cloudflare Pages, project `your-nyc` → `your-nyc.pages.dev`)
-**Private source:** `myfree.nyc` (TypeScript 177k) — not public. This repo is the public legibility layer.
+[myfree.nyc](https://myfree.nyc/) helps New Yorkers find free programs and check what they need to bring before they leave home.
 
-myfree.nyc turns “I vaguely know this exists” into “I know what to bring and where to go” — a directory of free NYC resources: museum access, family programs, and city benefits.
+## Three ways to start
 
-## How to verify
+- [Browse events](https://myfree.nyc/events/) for a specific date.
+- [Explore the map](https://myfree.nyc/near-me/) to find places and events nearby.
+- [Explore Culture Pass](https://myfree.nyc/culture-pass) for museum and cultural visits.
 
-Live at https://myfree.nyc — static export, no login required.
+## How the directory stays current
 
-## Architecture (high-level excerpt)
+A scheduled job collects event listings from the NYC Event Calendar and recurring Greenmarket schedules. The build checks the feed size for unexpected drops and resolves street addresses to coordinates. Next.js then generates static pages for Cloudflare Pages.
 
-```
-site/   — Next.js static export
-data/   — free-resource index
-scripts/ — build / stitch handling
-```
+The map uses Leaflet and OpenStreetMap tiles. Resolving coordinates during the build saves each visitor from having to geocode the same addresses. The tradeoff is that changes appear after a refresh. Check the organizer’s listing before traveling.
 
-- **Hosting:** Cloudflare Pages static export (Pages project `your-nyc`)
-- **Build:** Next.js static export from private `myfree.nyc`
-
-The detailed product specification remains private.
-
-## Tests & Maintenance
-
-Static site — verify via `npm run build` in private checkout and check live URL.
-
-## Source boundaries
-
-Private `myfree.nyc` remains private (editorial pipeline, Stitch exports). This public repo is MIT and points at the live product.
-
-## License
-
-MIT
-
-## Links
-
-- Private: `myfree.nyc` (TypeScript 177k, pushed 2026-08-17)
-- Live: https://myfree.nyc
+This repository contains the [MIT-licensed case study](LICENSE). The production code is private.
